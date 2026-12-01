@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { readJson } from "../services/adminApi.js";
 
-const viewNames = new Set(["overview", "users", "families", "content", "activity"]);
+const viewNames = new Set(["overview", "users", "families", "content", "activity", "newsletter", "support"]);
 const sortNames = new Set(["recent", "oldest", "name", "active", "members"]);
 
 function readLocationState() {
@@ -188,7 +188,7 @@ export function useAdminDashboard() {
     try {
       if (view === "overview") {
         await loadOverview(period).catch(() => {});
-      } else if (view === "content" || view === "activity") {
+      } else if (view === "content" || view === "activity" || view === "newsletter" || view === "support") {
         await new Promise((resolve) => {
           const timeout = setTimeout(() => { window.removeEventListener("admin-api-status", onResult); resolve(); }, 12000);
           const onResult = () => { clearTimeout(timeout); window.removeEventListener("admin-api-status", onResult); resolve(); };

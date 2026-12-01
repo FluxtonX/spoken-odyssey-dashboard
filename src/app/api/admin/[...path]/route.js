@@ -15,6 +15,7 @@ async function proxy(request, context) {
       headers: {
         Authorization: `Bearer ${token}`,
         ...(request.headers.get("content-type") ? { "Content-Type": request.headers.get("content-type") } : {}),
+        ...(request.headers.get("idempotency-key") ? { "Idempotency-Key": request.headers.get("idempotency-key") } : {}),
       },
       ...(request.method === "GET" || request.method === "HEAD" ? {} : { body: await request.text() }),
       cache: "no-store",
