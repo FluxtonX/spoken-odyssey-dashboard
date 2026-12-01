@@ -6,6 +6,8 @@ import OverviewDashboard from "./dashboard/OverviewDashboard.jsx";
 import CommunityDirectory from "./directory/CommunityDirectory.jsx";
 import ContentManagement from "./content/ContentManagement.jsx";
 import AdminActivity from "./activity/AdminActivity.jsx";
+import SupportInbox from "./support/SupportInbox.jsx";
+import NewsletterSubscribers from "./newsletter/NewsletterSubscribers.jsx";
 import { useAdminDashboard } from "../hooks/useAdminDashboard.js";
 
 export default function AdminApp() {
@@ -41,6 +43,8 @@ export default function AdminApp() {
       {(view === "users" || view === "families") && <CommunityDirectory view={view} directoryTotal={directoryTotal} rows={rows} search={search} setSearch={setSearch} loadingData={loadingData} directoryPage={directoryPage} directoryPages={directoryPages} setDirectoryPage={setDirectoryPage} sort={sort} setSort={setSort} familyFilter={familyFilter} setFamilyFilter={setFamilyFilter} userActivityFilter={userActivityFilter} setUserActivityFilter={setUserActivityFilter} setDetailsTarget={setDetailsTarget} />}
       {view === "content" && <ContentManagement refreshSignal={refreshSignal} />}
       {view === "activity" && <AdminActivity refreshSignal={refreshSignal} />}
+      {view === "newsletter" && <NewsletterSubscribers refreshSignal={refreshSignal} />}
+      {view === "support" && <SupportInbox refreshSignal={refreshSignal} admin={admin} />}
     </AdminShell>
   );
 }
